@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #faf6ef;
+    color: #261f18;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom utility classes matching the reference warm cafe aesthetic */
+@layer utilities {
+  .hero-pattern {
+    background-image:
+      radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%);
+    background-size: 28px 28px, 44px 44px, 44px 44px;
+    background-position: 0 0, 0 22px, 22px -22px;
+  }
+
+  .hero-pattern-dark {
+    background-image:
+      radial-gradient(circle at 12% 88%, rgba(38, 31, 24, 0.05) 0 2px, transparent 2px),
+      linear-gradient(135deg, rgba(38, 31, 24, 0.03) 25%, transparent 25%),
+      linear-gradient(225deg, rgba(38, 31, 24, 0.03) 25%, transparent 25%);
+    background-size: 28px 28px, 44px 44px, 44px 44px;
+    background-position: 0 0, 0 22px, 22px -22px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft fade-up entrance */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease-out both;
+}
